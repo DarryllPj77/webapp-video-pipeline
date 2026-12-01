@@ -26,14 +26,14 @@ Free tools wherever possible.
    npm install
    pip install edge-tts
    ```
-3. **Review each community skill's SKILL.md on GitHub**, then install:
+3. **Review each community skill's SKILL.md on GitHub**, then install them globally (`-g`) so every workspace can use them:
    ```bash
    npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding
-   npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code
-   npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code
-   npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code
+   npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code -g
+   npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code -g
+   npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code -g
    ```
-4. Add the **Playwright** plugin (Microsoft source only). Remotion is already added.
+4. Add the **Playwright** plugin (Microsoft source only, **User** scope). Remotion is already added.
 5. Run `claude`, then check `/mcp` and `/plugin`.
 
 ## Phase 2: Brand and voice setup (once)

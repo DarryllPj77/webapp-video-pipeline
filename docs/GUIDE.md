@@ -49,7 +49,9 @@ It will:
 2. Run `npx create-video@latest app-videos` (pick the **Blank** or **Hello World** template when asked).
 3. Run `npm install` and `pip install edge-tts`.
 4. Copy `templates/brand.md` → `app-videos/brand.md` and the prompts into `app-videos/prompts/`.
-5. Ask **y/n for each community skill** before installing it.
+5. Ask **y/n for each community skill** and install it **globally** (into
+   `%USERPROFILE%\.claude\skills\`) so it works in every workspace. Skills you
+   already have there are skipped.
 
 > 🔍 **Review skills first.** Open each repo and read its `SKILL.md`:
 > - https://github.com/yonatangross/orchestkit (video-storyboarding)
@@ -58,6 +60,20 @@ It will:
 > - https://github.com/jezweb/claude-skills (walkthrough-video)
 >
 > Look for: unexpected network calls, commands that delete files, or requests for keys.
+
+#### Where skills are installed
+
+| Scope | Folder | Works in |
+|---|---|---|
+| Global (what setup uses) | `%USERPROFILE%\.claude\skills\<name>\` | Every workspace |
+| Workspace only | `<project>\.claude\skills\<name>\` | Only that folder |
+
+- **Check what you have:** `Get-ChildItem $env:USERPROFILE\.claude\skills`
+- **Remove a skill:** delete its folder, then restart Claude Code.
+- **Plugins** (`/plugin`, e.g. Playwright): choose **User** scope to use them everywhere.
+
+> ⚠️ A global skill is loaded in **every** Claude Code session, so a bad one affects
+> all your projects. Only install skills you've read, and keep permission prompts on.
 
 Flags:
 
@@ -75,7 +91,7 @@ claude
 
 Then inside Claude Code:
 
-- `/plugin` → add **Playwright** (publisher: Microsoft only). Confirm **Remotion** is listed.
+- `/plugin` → add **Playwright** (publisher: Microsoft only) with **User** scope. Confirm **Remotion** is listed.
 - `/mcp` → confirm the servers are connected.
 - Ask: *"List the skills you have available"* — you should see the four skills above plus `remotion-*`.
 
