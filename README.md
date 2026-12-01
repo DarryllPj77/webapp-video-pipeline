@@ -1,0 +1,112 @@
+# Web App Video Pipeline
+
+Turn any web app into a narrated tutorial, demo or promo video using **Claude Code** and free tools.
+
+```
+Storyboard → Script → Voiceover → Screen capture → Remotion build → Preview → Render
+```
+
+| Stage | Tool | Cost |
+|---|---|---|
+| Story and flow | `video-storyboarding` skill | Free |
+| Narration script | `tts-script-writer` skill | Free |
+| Voice choice and voiceover | `iopho-voiceover-tts` + Edge TTS | Free |
+| Capture the app | Playwright plugin | Free |
+| Zooms, callouts, transitions | `walkthrough-video` skill | Free |
+| Build and render | Remotion plugin | Free |
+| Captions | `remotion-captions` | Free |
+| Post-processing | FFmpeg | Free |
+| *Optional upgrade* | ElevenLabs MCP (better voices) | Free tier |
+
+---
+
+## Repository layout
+
+```
+webapp-video-pipeline/
+├── README.md              ← you are here (quick start)
+├── docs/
+│   ├── PLAN.md            ← the full 4-phase plan
+│   └── GUIDE.md           ← detailed how-to, troubleshooting, tips
+├── prompts/               ← copy-paste prompts for each step in Claude Code
+├── templates/
+│   └── brand.md           ← brand + voice settings template
+└── scripts/
+    ├── setup.ps1          ← one-time setup (checks tools, creates app-videos/)
+    ├── audition-voices.ps1← makes Edge TTS voice samples
+    └── post-process.ps1   ← FFmpeg helpers (compress, 9:16, thumbnail)
+```
+
+---
+
+## Quick start (Windows / PowerShell)
+
+### 1. Install prerequisites (once)
+
+- [Node.js LTS](https://nodejs.org) (18+)
+- [Python 3.10+](https://www.python.org/downloads/) — tick **"Add to PATH"**
+- [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) — or `winget install Gyan.FFmpeg`
+- [Claude Code](https://claude.com/claude-code)
+
+### 2. Clone and run setup
+
+```powershell
+git clone https://github.com/DarryllPj77/webapp-video-pipeline.git
+cd webapp-video-pipeline
+powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+```
+
+The setup script checks your tools, creates the Remotion project in `app-videos/`,
+installs `edge-tts`, copies `brand.md` into it, and **asks before installing each
+community skill** (review each skill's `SKILL.md` on GitHub first).
+
+### 3. Pick your voice
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\audition-voices.ps1
+```
+
+Listen to the files in `app-videos/audition/`, then write your choice into
+`app-videos/brand.md` (voice + rate).
+
+### 4. Make a video
+
+1. Start the web app you want to film (e.g. `npm run dev` → `http://localhost:3000`).
+2. Open Claude Code in the project:
+   ```powershell
+   cd app-videos
+   claude
+   ```
+3. Run the prompts in [`prompts/`](prompts/) **in order** (01 → 07), approving each step:
+
+| Step | Prompt file | Output |
+|---|---|---|
+| 1 | [`01-storyboard.md`](prompts/01-storyboard.md) | `storyboard.md` |
+| 2 | [`02-script.md`](prompts/02-script.md) | `script.md` |
+| 3 | [`03-voiceover.md`](prompts/03-voiceover.md) | `public/audio/` |
+| 4 | [`04-capture.md`](prompts/04-capture.md) | `public/screens/` |
+| 5 | [`05-build.md`](prompts/05-build.md) | Remotion composition |
+| 6 | [`06-preview.md`](prompts/06-preview.md) | Studio preview + fixes |
+| 7 | [`07-render.md`](prompts/07-render.md) | `out/*.mp4` |
+
+Expect about 1–2 hours per video the first few times.
+
+👉 Full walkthrough, troubleshooting and tips: **[docs/GUIDE.md](docs/GUIDE.md)**
+
+---
+
+## Safety rules
+
+- Keep `app-videos/` free of personal files, `.env` files and API keys.
+- Use **test accounts only** when Playwright browses your app.
+- Keep Claude Code permission prompts **on** — read what each step will do before approving.
+- Review every community skill's `SKILL.md` before installing it.
+
+## Phase 4 — automate
+
+After 1–2 successful videos, combine the seven prompts into one custom skill so any
+web app needs a single prompt:
+
+> Make a [tutorial/demo/promo] video for [URL] covering [flows].
+
+See [docs/PLAN.md](docs/PLAN.md#phase-4-automate-after-12-successful-videos).

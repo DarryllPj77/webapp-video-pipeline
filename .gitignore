@@ -1,0 +1,26 @@
+# Your working Remotion project (videos, audio, screens, test data) - never pushed
+app-videos/
+*/node_modules/
+node_modules/
+
+# Media
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+out/
+audition/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
