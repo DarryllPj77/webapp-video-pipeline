@@ -56,6 +56,14 @@ cd webapp-video-pipeline
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
+To keep the heavy video project somewhere else (e.g. off a OneDrive-synced Desktop):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -ProjectPath "E:\Projects\app-videos"
+```
+
+Pass the same `-ProjectPath` to `audition-voices.ps1` later.
+
 The setup script checks your tools, creates the Remotion project in `app-videos/`,
 installs `edge-tts`, copies `brand.md` into it, and **asks before installing each
 community skill**. Skills are installed **per project** (`app-videos\.claude\skills\`),

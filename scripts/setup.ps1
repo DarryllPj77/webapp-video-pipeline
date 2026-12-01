@@ -5,15 +5,23 @@
   powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
   .\scripts\setup.ps1 -SkipSkills
   .\scripts\setup.ps1 -ProjectName demo-videos
+  .\scripts\setup.ps1 -ProjectPath "E:\Projects\app-videos"   # put the project anywhere
 #>
 param(
     [string]$ProjectName = "app-videos",
+    [string]$ProjectPath = "",   # full path for the project; default: <repo>\<ProjectName>
     [switch]$SkipSkills
 )
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$Project = Join-Path $Root $ProjectName
+if ($ProjectPath) {
+    $Project = [IO.Path]::GetFullPath($ProjectPath)
+    $ProjectName = Split-Path -Leaf $Project
+} else {
+    $Project = Join-Path $Root $ProjectName
+}
+$ProjectParent = Split-Path -Parent $Project
 $ProjectSkills = Join-Path $Project ".claude\skills"
 $GlobalSkills = Join-Path $env:USERPROFILE ".claude\skills"
 
@@ -36,13 +44,16 @@ if ($missing.Count -gt 0) {
 }
 
 # 2. Remotion project
-Write-Step "Creating Remotion project in $ProjectName/"
-if (Test-Path $Project) {
-    Write-Host "  $ProjectName/ already exists - skipping create-video."
+Write-Step "Creating Remotion project in $Project"
+if (Test-Path (Join-Path $Project "package.json")) {
+    Write-Host "  $Project already has a Remotion project - skipping create-video."
 } else {
-    Push-Location $Root
+    New-Item -ItemType Directory -Force $ProjectParent | Out-Null
+    Push-Location $ProjectParent
     try {
-        Write-Host "  When asked, pick the Blank (or Hello World) template and TypeScript."
+        Write-Host "  Answers: template = Blank, continue inside git repo = Yes,"
+        Write-Host "           agent skills = Skip (Remotion plugin already has them), open in editor = No."
+        Write-Host "  If you end up at a new command prompt afterwards, type 'exit' to continue setup." -ForegroundColor Yellow
         npx create-video@latest $ProjectName
     } finally { Pop-Location }
 }
@@ -55,6 +66,11 @@ Push-Location $Project
 try {
     Write-Step "Installing npm packages"
     npm install
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  npm install failed. Try: npm cache verify   then run setup again." -ForegroundColor Red
+        Write-Host "  (Antivirus or OneDrive syncing the folder can also cause this.)" -ForegroundColor Red
+        exit 1
+    }
 
     Write-Step "Installing edge-tts (Python)"
     python -m pip install --upgrade edge-tts
@@ -104,10 +120,11 @@ try {
 
 Write-Step "Done"
 Write-Host @"
+Project: $Project
 Next:
-  1. Edit $ProjectName\brand.md (colors, fonts, logo in public\brand\)
-  2. .\scripts\audition-voices.ps1   -> pick a voice, save it in brand.md
-  3. cd $ProjectName ; claude
+  1. Edit $Project\brand.md (colors, fonts, logo in public\brand\)
+  2. .\scripts\audition-voices.ps1 -ProjectPath "$Project"   -> pick a voice, save it in brand.md
+  3. cd "$Project" ; claude
        /plugin  -> add Playwright (Microsoft), confirm Remotion
        /mcp     -> confirm servers
   4. Follow prompts\01-storyboard.md ... 07-render.md

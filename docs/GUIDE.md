@@ -10,8 +10,9 @@ A step-by-step walkthrough of using this pipeline, from a blank machine to a fin
 and rendered videos will be uploaded constantly. Either:
 
 - pause OneDrive sync while you work, **or**
-- clone the repo to a non-synced folder (e.g. `C:\dev\webapp-video-pipeline`) and keep
-  a shortcut on the Desktop.
+- put the **video project** somewhere else with `-ProjectPath` (recommended), e.g.
+  `.\scripts\setup.ps1 -ProjectPath "E:\Projects\app-videos"` — the kit can stay on
+  the Desktop, only the heavy project moves.
 
 **What lives where.**
 
@@ -20,8 +21,11 @@ and rendered videos will be uploaded constantly. Either:
 | `docs/`, `prompts/`, `templates/`, `scripts/` | ✅ yes | The reusable kit |
 | `app-videos/` | ❌ no (git-ignored) | Your Remotion project, audio, screens, renders |
 
-`app-videos/` is created by `setup.ps1` and is ignored so you never accidentally
+`app-videos/` is created by `setup.ps1` — next to the kit by default, or wherever
+`-ProjectPath` points. Inside the kit it's git-ignored, so you never accidentally
 push large videos, test-account details, or keys.
+
+> In the rest of this guide, `app-videos` means your project folder, wherever you put it.
 
 ---
 
@@ -87,8 +91,22 @@ Flags:
 
 ```powershell
 .\scripts\setup.ps1 -SkipSkills      # don't install community skills
-.\scripts\setup.ps1 -ProjectName demo-videos   # different folder name
+.\scripts\setup.ps1 -ProjectName demo-videos   # different folder name (next to the kit)
+.\scripts\setup.ps1 -ProjectPath "E:\Projects\app-videos"   # project anywhere you like
 ```
+
+**Answers for the create-video questions:**
+
+| Question | Answer |
+|---|---|
+| Choose a template | **Blank** |
+| You are already inside a Git repo… continue? | **Yes** (only appears when the project is inside the kit) |
+| Add agent skills? | **Skip** — the Remotion plugin already has them |
+| Open in editor? | **No** |
+| Lands you at a new `C:\...\app-videos>` prompt | type **`exit`** to let setup continue |
+
+If `npm install` fails with `ENOENT` / "seems to be corrupted", run `npm cache verify`
+and run setup again (it skips steps that are already done).
 
 ### 1.3 Plugins inside Claude Code
 
