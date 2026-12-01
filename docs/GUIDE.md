@@ -49,9 +49,8 @@ It will:
 2. Run `npx create-video@latest app-videos` (pick the **Blank** or **Hello World** template when asked).
 3. Run `npm install` and `pip install edge-tts`.
 4. Copy `templates/brand.md` → `app-videos/brand.md` and the prompts into `app-videos/prompts/`.
-5. Ask **y/n for each community skill** and install it **globally** (into
-   `%USERPROFILE%\.claude\skills\`) so it works in every workspace. Skills you
-   already have there are skipped.
+5. Ask **y/n for each community skill** and install it **into this project only**
+   (`app-videos\.claude\skills\`). Skills already in the project are skipped.
 
 > 🔍 **Review skills first.** Open each repo and read its `SKILL.md`:
 > - https://github.com/yonatangross/orchestkit (video-storyboarding)
@@ -65,15 +64,24 @@ It will:
 
 | Scope | Folder | Works in |
 |---|---|---|
-| Global (what setup uses) | `%USERPROFILE%\.claude\skills\<name>\` | Every workspace |
-| Workspace only | `<project>\.claude\skills\<name>\` | Only that folder |
+| **Project (what setup uses)** | `app-videos\.claude\skills\<name>\` | Only when you run `claude` inside `app-videos\` |
+| Global | `%USERPROFILE%\.claude\skills\<name>\` | Every workspace |
 
-- **Check what you have:** `Get-ChildItem $env:USERPROFILE\.claude\skills`
+Project scope keeps community skills out of your other projects, so a bad skill
+can only affect `app-videos`.
+
+- **Check project skills:** `Get-ChildItem app-videos\.claude\skills`
+- **Check global skills:** `Get-ChildItem $env:USERPROFILE\.claude\skills`
 - **Remove a skill:** delete its folder, then restart Claude Code.
-- **Plugins** (`/plugin`, e.g. Playwright): choose **User** scope to use them everywhere.
+- **Use the skills in another project:** run the same `npx skills add ...` commands
+  from inside that project's folder (without `-g`).
+- **Plugins** (`/plugin`, e.g. Playwright): choose **Project** scope while inside `app-videos`.
+- `video-storyboarding` may already be installed globally on your machine — the
+  setup script tells you if so. To make it project-only, delete the global folder
+  and install it again from inside `app-videos`.
 
-> ⚠️ A global skill is loaded in **every** Claude Code session, so a bad one affects
-> all your projects. Only install skills you've read, and keep permission prompts on.
+> ⚠️ If a skill shows up in the global folder instead of the project one, the installer
+> ignored the current folder — move its folder into `app-videos\.claude\skills\`.
 
 Flags:
 
@@ -91,7 +99,7 @@ claude
 
 Then inside Claude Code:
 
-- `/plugin` → add **Playwright** (publisher: Microsoft only) with **User** scope. Confirm **Remotion** is listed.
+- `/plugin` → add **Playwright** (publisher: Microsoft only) with **Project** scope. Confirm **Remotion** is listed.
 - `/mcp` → confirm the servers are connected.
 - Ask: *"List the skills you have available"* — you should see the four skills above plus `remotion-*`.
 

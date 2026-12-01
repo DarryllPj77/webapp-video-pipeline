@@ -58,8 +58,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 
 The setup script checks your tools, creates the Remotion project in `app-videos/`,
 installs `edge-tts`, copies `brand.md` into it, and **asks before installing each
-community skill**. Skills are installed **globally** (`%USERPROFILE%\.claude\skills\`)
-so you can use them in any workspace — review each skill's `SKILL.md` on GitHub first.
+community skill**. Skills are installed **per project** (`app-videos\.claude\skills\`),
+so they only load when you run Claude Code inside `app-videos` — review each skill's
+`SKILL.md` on GitHub first.
 
 ### 3. Pick your voice
 

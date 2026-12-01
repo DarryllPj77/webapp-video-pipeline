@@ -14,6 +14,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Project = Join-Path $Root $ProjectName
+$ProjectSkills = Join-Path $Project ".claude\skills"
 $GlobalSkills = Join-Path $env:USERPROFILE ".claude\skills"
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
@@ -68,32 +69,33 @@ try {
         New-Item -ItemType Directory -Force (Join-Path $Project $d) | Out-Null
     }
 
-    # 4. Community skills - installed GLOBALLY (user level) so every workspace can use them
+    # 4. Community skills - installed PER PROJECT into <project>\.claude\skills
+    #    (only available when Claude Code is opened in this project folder)
     if (-not $SkipSkills) {
-        Write-Step "Community skills (global install -> $GlobalSkills)"
-        Write-Host "  Global skills load in EVERY workspace. Review each skill's SKILL.md on GitHub" -ForegroundColor Yellow
-        Write-Host "  BEFORE installing (links in docs/GUIDE.md). To remove one later, delete its folder there." -ForegroundColor Yellow
+        Write-Step "Community skills (project install -> $ProjectSkills)"
+        Write-Host "  These skills will only load when you run 'claude' inside $ProjectName\." -ForegroundColor Yellow
+        Write-Host "  Review each skill's SKILL.md on GitHub BEFORE installing (links in docs/GUIDE.md)." -ForegroundColor Yellow
         $skills = @(
             @{ Name = "video-storyboarding"; Repo = "https://github.com/yonatangross/orchestkit";  Cmd = "npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding" },
-            @{ Name = "tts-script-writer";   Repo = "https://github.com/jarmen423/skills";         Cmd = "npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code -g" },
-            @{ Name = "iopho-voiceover-tts"; Repo = "https://github.com/iopho-team/iopho-skills";  Cmd = "npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code -g" },
-            @{ Name = "walkthrough-video";   Repo = "https://github.com/jezweb/claude-skills";     Cmd = "npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code -g" }
+            @{ Name = "tts-script-writer";   Repo = "https://github.com/jarmen423/skills";         Cmd = "npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code" },
+            @{ Name = "iopho-voiceover-tts"; Repo = "https://github.com/iopho-team/iopho-skills";  Cmd = "npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code" },
+            @{ Name = "walkthrough-video";   Repo = "https://github.com/jezweb/claude-skills";     Cmd = "npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code" }
         )
-        # Install from the user's home folder so nothing lands inside this project by accident
-        Push-Location $env:USERPROFILE
-        try {
-            foreach ($s in $skills) {
-                $dest = Join-Path $GlobalSkills $s.Name
-                if (Test-Path $dest) { Write-Host "  [ok] $($s.Name) already installed globally - skipping" -ForegroundColor Green; continue }
-                Write-Host "`n  $($s.Name)  (review: $($s.Repo))"
-                $ans = Read-Host "  Install $($s.Name) globally? (y/N)"
-                if ($ans -notmatch '^(y|yes)$') { Write-Host "  skipped $($s.Name)"; continue }
-                Write-Host "  > $($s.Cmd)"
-                Invoke-Expression $s.Cmd
-                if (Test-Path $dest) { Write-Host "  [ok] installed to $dest" -ForegroundColor Green }
-                else { Write-Host "  [check] $($s.Name) is not in $GlobalSkills - it may have installed elsewhere. See docs/GUIDE.md 'Where skills are installed'." -ForegroundColor Yellow }
+        # Current folder is $Project here, so the installers write into $Project\.claude\skills
+        foreach ($s in $skills) {
+            $dest = Join-Path $ProjectSkills $s.Name
+            if (Test-Path $dest) { Write-Host "  [ok] $($s.Name) already in this project - skipping" -ForegroundColor Green; continue }
+            if (Test-Path (Join-Path $GlobalSkills $s.Name)) {
+                Write-Host "  [note] $($s.Name) is already installed globally ($GlobalSkills) - it already works here." -ForegroundColor Cyan
             }
-        } finally { Pop-Location }
+            Write-Host "`n  $($s.Name)  (review: $($s.Repo))"
+            $ans = Read-Host "  Install $($s.Name) into this project? (y/N)"
+            if ($ans -notmatch '^(y|yes)$') { Write-Host "  skipped $($s.Name)"; continue }
+            Write-Host "  > $($s.Cmd)"
+            Invoke-Expression $s.Cmd
+            if (Test-Path $dest) { Write-Host "  [ok] installed to $dest" -ForegroundColor Green }
+            else { Write-Host "  [check] $($s.Name) is not in $ProjectSkills - the installer may have put it elsewhere (e.g. $GlobalSkills). See docs/GUIDE.md 'Where skills are installed'." -ForegroundColor Yellow }
+        }
     }
 
     Write-Step "Installing Playwright Chromium (for screen capture)"
