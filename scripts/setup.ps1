@@ -94,9 +94,10 @@ try {
         $skills = @(
             @{ Name = "video-storyboarding"; Repo = "https://github.com/yonatangross/orchestkit";  Cmd = "npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding" },
             @{ Name = "tts-script-writer";   Repo = "https://github.com/jarmen423/skills";         Cmd = "npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code" },
-            @{ Name = "iopho-voiceover-tts"; Repo = "https://github.com/iopho-team/iopho-skills";  Cmd = "npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code" },
-            @{ Name = "walkthrough-video";   Repo = "https://github.com/jezweb/claude-skills";     Cmd = "npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code" }
+            @{ Name = "iopho-voiceover-tts"; Repo = "https://github.com/iopho-team/iopho-skills";  Cmd = "npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code" }
         )
+        # walkthrough-video (jezweb/claude-skills) was removed upstream; zooms, callouts and
+        # transitions are handled by the Remotion skills via prompts\05-build.md.
         # Current folder is $Project here, so the installers write into $Project\.claude\skills
         foreach ($s in $skills) {
             $dest = Join-Path $ProjectSkills $s.Name

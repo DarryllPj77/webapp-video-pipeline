@@ -1,9 +1,10 @@
-# 05 — Build the video (walkthrough-video + Remotion)
+# 05 — Build the video (Remotion)
 
 **Output:** a Remotion composition in `src/`
 
 ```
-Use the walkthrough-video skill and the Remotion best-practices skills.
+Use the Remotion best-practices skills (remotion-markup for animation and effects,
+remotion-captions for captions).
 
 Build a Remotion composition called "[AppDemo]" at 1920x1080, 30 fps:
 - One <Sequence> per scene from storyboard.json, in order.

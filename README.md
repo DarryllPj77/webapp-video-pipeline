@@ -12,7 +12,7 @@ Storyboard → Script → Voiceover → Screen capture → Remotion build → Pr
 | Narration script | `tts-script-writer` skill | Free |
 | Voice choice and voiceover | `iopho-voiceover-tts` + Edge TTS | Free |
 | Capture the app | Playwright plugin | Free |
-| Zooms, callouts, transitions | `walkthrough-video` skill | Free |
+| Zooms, callouts, transitions | Remotion skills + `prompts/05-build.md` | Free |
 | Build and render | Remotion plugin | Free |
 | Captions | `remotion-captions` | Free |
 | Post-processing | FFmpeg | Free |

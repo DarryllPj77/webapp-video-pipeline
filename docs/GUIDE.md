@@ -60,7 +60,9 @@ It will:
 > - https://github.com/yonatangross/orchestkit (video-storyboarding)
 > - https://github.com/jarmen423/skills (tts-script-writer)
 > - https://github.com/iopho-team/iopho-skills (iopho-voiceover-tts)
-> - https://github.com/jezweb/claude-skills (walkthrough-video)
+>
+> (`walkthrough-video` from jezweb/claude-skills was in the original plan but no longer
+> exists upstream. The Remotion skills handle zooms, callouts and transitions instead.)
 >
 > Look for: unexpected network calls, commands that delete files, or requests for keys.
 

@@ -10,7 +10,7 @@ Free tools wherever possible.
 | Narration script | tts-script-writer skill | Free |
 | Voice choice and voiceover | iopho-voiceover-tts with Edge TTS | Free |
 | Capture the app | Playwright plugin | Free |
-| Zooms, callouts, transitions | walkthrough-video skill | Free |
+| Zooms, callouts, transitions | Remotion skills (walkthrough-video was removed upstream) | Free |
 | Build and render | Remotion plugin ✅ | Free |
 | Captions | remotion-captions ✅ | Free |
 | Post-processing | FFmpeg | Free |
@@ -31,7 +31,6 @@ Free tools wherever possible.
    npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding
    npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code
    npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code
-   npx -y skills add jezweb/claude-skills --skill walkthrough-video --agent claude-code
    ```
 4. Add the **Playwright** plugin (Microsoft source only, **Project** scope). Remotion is already added.
 5. Run `claude`, then check `/mcp` and `/plugin`.
@@ -53,7 +52,7 @@ Run the web app first, then go through these steps in Claude Code, approving eac
 | 2 | Write the narration per scene | script.md |
 | 3 | Generate the voiceover with the voice from brand.md | public/audio/ |
 | 4 | Playwright: record each scene at 1920x1080 | public/screens/ |
-| 5 | Build with walkthrough-video and Remotion: sync to audio, zooms, captions, transitions, brand.md style | Composition |
+| 5 | Build with Remotion: sync to audio, zooms, captions, transitions, brand.md style | Composition |
 | 6 | `npx remotion studio`, then fix anything | Preview |
 | 7 | Render 16:9 (plus 9:16 if needed) | out/*.mp4 |
 
