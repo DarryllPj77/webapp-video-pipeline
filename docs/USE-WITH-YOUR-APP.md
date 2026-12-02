@@ -60,13 +60,13 @@ Answer the questions:
 
 | Question | Answer |
 |---|---|
-| Ok to proceed? (create-video / playbooks) | **y** |
+| Ok to proceed? (create-video) | **y** |
 | Choose a template | **Blank** |
 | Already inside a Git repo… continue? | **Yes** |
 | Add agent skills? | Claude Code only: **Skip** (Remotion plugin has them). Using Codex: **Install all skills** |
 | Open in editor? | **No** |
-| You land at a new `...\video>` prompt | type **`exit`** |
-| `video-storyboarding` (y/N) | **y** → in the picker type `video-storyboarding`, **Space**, **Enter** → **Project**. Never press `s` (selects all 124). |
+| You land at a new `...\video>` prompt (cmd) | type **`exit`** — setup is paused under it. **Don't close the window**, or setup stops before copying `brand.md`, prompts and skills. |
+| `video-storyboarding` (y/N) | **y** — copied from the kit's bundled `skills\` folder, no picker. |
 | `tts-script-writer`, `iopho-voiceover-tts` (y/N) | **y** → agent **Claude Code** (and/or **Codex**) → scope **Project** → install method **Copy** → **Yes** |
 
 Then check:
@@ -79,6 +79,19 @@ You should see `video-storyboarding`, `tts-script-writer`, `iopho-voiceover-tts`
 
 > **Stuck in a picker?** Press **Esc**, `q` or **Ctrl+C**. Setup moves on (or stops);
 > run it again — finished steps are skipped.
+>
+> **Setup ended early?** If `brand.md` or `prompts\` are missing from `video\`, just run the
+> same setup command again — it skips create-video and continues where it stopped.
+
+**Normal messages you can ignore:**
+
+| Message | Meaning |
+|---|---|
+| `[missing] ffmpeg` right after installing it | That window has the old PATH. Open a **new** terminal. |
+| `6 high severity vulnerabilities` / `npm audit fix --force` | Comes from Remotion's dependencies. Don't run `--force` (it can break Remotion); update with `npx remotion upgrade` instead. The video project runs only on your PC. |
+| Playwright "running install without first installing dependencies" box | Harmless — the browsers still download. |
+| `SKILLS_SKILL_SKIPPED … missing frontmatter` | Other skills in that repo have broken headers; only the one you picked is installed. |
+| `'Get-ChildItem' is not recognized` | You're in **cmd**, not PowerShell. Use `dir`, or type `powershell` first. |
 
 ### 2.3 Brand and voice
 
@@ -179,9 +192,8 @@ npx -y skills add jarmen423/skills --skill tts-script-writer --agent codex
 npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent codex
 ```
 
-`video-storyboarding` comes from a different installer (`playbooks`); if it doesn't
-offer Codex, copy the folder `video\.claude\skills\video-storyboarding` to
-`video\.agents\skills\video-storyboarding`.
+`video-storyboarding` is bundled in the kit (`skills\video-storyboarding`); copy it to
+`video\.agents\skills\video-storyboarding` for Codex.
 
 Check where they landed:
 

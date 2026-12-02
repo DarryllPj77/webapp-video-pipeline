@@ -56,7 +56,8 @@ Work step by step, tell me what you're about to do, and ask before installing an
 - Install the community skills **project-only** (never global, never `-g`) into ./video.
   Before each one, show me its GitHub repo and summarize what its SKILL.md does and any
   scripts it runs, then ask for my OK:
-  - video-storyboarding (yonatangross/orchestkit)
+  - video-storyboarding (bundled in the kit at skills/video-storyboarding — just copy that
+    folder; it was removed from yonatangross/orchestkit)
   - tts-script-writer (jarmen423/skills)
   - iopho-voiceover-tts (iopho-team/iopho-skills)
   Use `--agent claude-code` if you are Claude Code, `--agent codex` if you are Codex.

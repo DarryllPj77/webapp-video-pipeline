@@ -31,6 +31,8 @@ webapp-video-pipeline/
 │   ├── USE-WITH-YOUR-APP.md ← set up inside an existing app; run manually with Claude Code or Codex
 │   └── AGENT-SETUP-PROMPT.md ← copy-paste prompts so Claude Code / Codex sets it up for you
 ├── prompts/               ← copy-paste prompts for each step in Claude Code
+├── skills/
+│   └── video-storyboarding/ ← bundled skill (removed upstream; MIT, credited)
 ├── templates/
 │   └── brand.md           ← brand + voice settings template
 └── scripts/

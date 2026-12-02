@@ -28,7 +28,7 @@ Free tools wherever possible.
    ```
 3. **Review each community skill's SKILL.md on GitHub**, then install them **into the project** (run from inside `app-videos`, no `-g`):
    ```bash
-   npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding
+   # video-storyboarding: bundled in this kit (skills/video-storyboarding) - setup.ps1 copies it
    npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code
    npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code
    ```

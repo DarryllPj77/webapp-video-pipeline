@@ -61,7 +61,8 @@ It will:
    (`app-videos\.claude\skills\`). Skills already in the project are skipped.
 
 > 🔍 **Review skills first.** Open each repo and read its `SKILL.md`:
-> - https://github.com/yonatangross/orchestkit (video-storyboarding)
+> - `skills/video-storyboarding/SKILL.md` in this kit (video-storyboarding — originally from
+>   yonatangross/orchestkit, MIT; removed upstream, so the kit bundles a copy)
 > - https://github.com/jarmen423/skills (tts-script-writer)
 > - https://github.com/iopho-team/iopho-skills (iopho-voiceover-tts)
 >

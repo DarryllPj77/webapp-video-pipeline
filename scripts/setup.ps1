@@ -41,6 +41,7 @@ if ($missing -contains "node" -or $missing -contains "python") {
 }
 if ($missing.Count -gt 0) {
     Write-Host "`nSome tools are missing ($($missing -join ', ')). Setup will continue, but you'll need them later." -ForegroundColor Yellow
+    Write-Host "If you JUST installed one (e.g. winget install Gyan.FFmpeg), close this window and open a new one - old windows keep the old PATH." -ForegroundColor Yellow
 }
 
 # 2. Remotion project
@@ -89,10 +90,10 @@ try {
     #    (only available when Claude Code is opened in this project folder)
     if (-not $SkipSkills) {
         Write-Step "Community skills (project install -> $ProjectSkills)"
-        Write-Host "  These skills will only load when you run 'claude' inside $ProjectName\." -ForegroundColor Yellow
-        Write-Host "  Review each skill's SKILL.md on GitHub BEFORE installing (links in docs/GUIDE.md)." -ForegroundColor Yellow
+        Write-Host "  These skills will only load when you run 'claude' inside $ProjectName\." -ForegroundColor Yellow        Write-Host "  Review each skill's SKILL.md on GitHub BEFORE installing (links in docs/GUIDE.md)." -ForegroundColor Yellow
         $skills = @(
-            @{ Name = "video-storyboarding"; Repo = "https://github.com/yonatangross/orchestkit";  Cmd = "npx playbooks add skill yonatangross/orchestkit --skill video-storyboarding" },
+            # video-storyboarding was removed from yonatangross/orchestkit (MIT); the kit bundles a copy
+            @{ Name = "video-storyboarding"; Repo = "kit: skills\video-storyboarding\SKILL.md (from yonatangross/orchestkit, MIT)"; Local = (Join-Path $Root "skills\video-storyboarding") },
             @{ Name = "tts-script-writer";   Repo = "https://github.com/jarmen423/skills";         Cmd = "npx -y skills add jarmen423/skills --skill tts-script-writer --agent claude-code" },
             @{ Name = "iopho-voiceover-tts"; Repo = "https://github.com/iopho-team/iopho-skills";  Cmd = "npx -y skills add iopho-team/iopho-skills --skill iopho-voiceover-tts --agent claude-code" }
         )
@@ -108,8 +109,15 @@ try {
             Write-Host "`n  $($s.Name)  (review: $($s.Repo))"
             $ans = Read-Host "  Install $($s.Name) into this project? (y/N)"
             if ($ans -notmatch '^(y|yes)$') { Write-Host "  skipped $($s.Name)"; continue }
-            Write-Host "  > $($s.Cmd)"
-            Invoke-Expression $s.Cmd
+            if ($s.Local) {
+                Write-Host "  > copy $($s.Local) -> $dest"
+                New-Item -ItemType Directory -Force $dest | Out-Null
+                Copy-Item (Join-Path $s.Local "*") $dest -Recurse -Force
+            } else {
+                Write-Host "  > $($s.Cmd)"
+                Write-Host "    If a picker opens: type the skill name, Space, Enter, choose Project + Copy. Never press 's'." -ForegroundColor DarkGray
+                Invoke-Expression $s.Cmd
+            }
             if (Test-Path $dest) { Write-Host "  [ok] installed to $dest" -ForegroundColor Green }
             else { Write-Host "  [check] $($s.Name) is not in $ProjectSkills - the installer may have put it elsewhere (e.g. $GlobalSkills). See docs/GUIDE.md 'Where skills are installed'." -ForegroundColor Yellow }
         }
