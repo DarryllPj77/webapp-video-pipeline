@@ -88,7 +88,7 @@ You should see `video-storyboarding`, `tts-script-writer`, `iopho-voiceover-tts`
 | Message | Meaning |
 |---|---|
 | `[missing] ffmpeg` right after installing it | That window has the old PATH. Open a **new** terminal. |
-| `6 high severity vulnerabilities` / `npm audit fix --force` | Comes from Remotion's dependencies. Don't run `--force` (it can break Remotion); update with `npx remotion upgrade` instead. The video project runs only on your PC. |
+| `6 high severity vulnerabilities` / `npm audit fix --force` | One `ws` issue counted 6 times. Safe for local use — **don't** run `--force` (it downgrades Remotion to 3.x and breaks the project). See [GUIDE: npm audit warnings](GUIDE.md#npm-audit-warnings). |
 | Playwright "running install without first installing dependencies" box | Harmless — the browsers still download. |
 | `SKILLS_SKILL_SKIPPED … missing frontmatter` | Other skills in that repo have broken headers; only the one you picked is installed. |
 | `'Get-ChildItem' is not recognized` | You're in **cmd**, not PowerShell. Use `dir`, or type `powershell` first. |

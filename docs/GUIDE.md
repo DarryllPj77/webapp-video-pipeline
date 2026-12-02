@@ -209,6 +209,42 @@ For a *proper* 9:16 version (re-laid-out, not cropped), ask for it in prompt 07 
 
 ---
 
+### npm audit warnings
+
+After `npm install` you may see:
+
+```
+6 high severity vulnerabilities
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+```
+
+**What it is:** a single issue in **`ws`** (the WebSocket library) — *"Memory exhaustion
+DoS via unbounded automatic pong responses"*. npm counts it once for `ws` and once for
+every Remotion package that depends on it:
+
+| Package | Why listed |
+|---|---|
+| `ws` | the actual issue |
+| `@remotion/cli`, `@remotion/bundler`, `@remotion/renderer`, `@remotion/studio`, `@remotion/studio-server` | depend on `ws` |
+
+**Is it a risk?** Not for this pipeline. `ws` is how Remotion Studio talks to your browser
+**on your own PC**. Exploiting it needs Remotion to connect to a malicious server; the
+video project never runs as a public website.
+
+**Don't run `npm audit fix --force`.** Its "fix" is to **downgrade to `@remotion/cli@3.0.23`**
+(a years-old major version), which breaks the project and the prompts.
+
+**The right fix:** update Remotion when it ships a patched `ws`:
+
+```powershell
+npx remotion upgrade
+```
+
+Check details any time with `npm audit`.
+
+---
+
 ## 5. Tips
 
 - **Short scenes win.** 4–8 seconds per scene; one idea per scene.
