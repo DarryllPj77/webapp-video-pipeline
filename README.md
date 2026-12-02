@@ -55,6 +55,9 @@ Open your agent **inside your existing app's folder** and paste the prompt from
 5. write **`video\VIDEO-SETUP.md`** — a manual guide made for *your* project, with real
    commands and the 7 video prompts already filled in.
 
+Already set up? Use **Prompt D** in the same doc to auto-fill `brand.md` (real colors,
+fonts, logo from your app) and create ready-to-paste prompts in `video\prompts\filled\`.
+
 ---
 
 ## Already have an app? (recommended)

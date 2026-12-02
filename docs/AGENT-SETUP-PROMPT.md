@@ -14,6 +14,7 @@ Copy-paste prompts for **Claude Code** or **Codex** that:
 2. Start your agent there: `claude` or `codex`.
 3. Paste **Prompt A** below. Approve each step it asks about.
 4. For more apps later, paste **Prompt B** (the kit is already cloned).
+5. After setup, paste **Prompt D** to fill in `brand.md` and all 7 prompts for your app.
 
 > The agent will stop and hand you a few interactive installer steps (arrow-key pickers).
 > That's expected — those installers don't work well when an agent drives them.
@@ -124,6 +125,81 @@ project: exact PowerShell commands with real paths, how to start this app and it
 the setup answers, how to open Claude Code or Codex in ./video, and the 7 video prompts
 with the [brackets] filled in for this project's real pages and flows.
 ````
+
+---
+
+## Prompt D — fill in brand.md and the prompts (after setup)
+
+Use this when `./video` is already set up and you want the agent to prepare everything
+for your first video: real brand values from your app, all 7 prompts filled in, and a
+personal guide. Open your agent **in your app's folder** and paste it.
+Change the lines marked `← adjust` if the defaults don't fit.
+
+````text
+This project has a video pipeline set up in ./video (Remotion + skills, from the
+webapp-video-pipeline kit). Prepare it so I can make a demo video. Don't record,
+render or install anything yet, and don't change my app's code.
+
+## 1. Understand the app
+- Read the README, any run/contributing docs, and the web front-end source (pages, routes,
+  components, CSS/theme files, launch/config files such as package.json scripts,
+  launchSettings.json, docker-compose, .env.example).
+- Work out: what the app does, who it's for, the start commands (including anything that
+  must start first, like a database or Docker), the local URL, the main pages and the
+  4–6 most impressive user flows.
+- Find where test/seed accounts are defined. Give me file names only, never secret values.
+
+## 2. Fill in ./video/brand.md
+- Product name, a short tagline, and the final call to action/URL (use the live site URL
+  if the repo has one, e.g. in README or deploy config).
+- Colors: take the real primary/secondary/background/text/accent hex values from the app's
+  CSS or theme. If it has no clear theme, propose a palette that fits and say so.
+- Fonts: use the app's fonts if defined, otherwise Inter.
+- Logo: if the repo has a logo/favicon (svg/png), copy it to ./video/public/brand/ and set
+  the path. If not, say "text-only intro".
+- Keep the voice section as en-US-JennyNeural +0% unless I tell you otherwise.
+- Keep the file's structure; replace every placeholder.
+
+## 3. Fill in the prompts
+For each of ./video/prompts/01-storyboard.md … 07-render.md, create a filled copy in
+./video/prompts/filled/ with every [bracket] replaced for this app:
+- URL: the local URL from step 1.
+- Type: demo.                                   ← adjust (tutorial / demo / promo)
+- Length: 60 seconds.                           ← adjust
+- Audience: <describe who uses this app>.       ← adjust, or let the agent infer it
+- Flows: the real flows from step 1, in a sensible order, using real page names.
+- Test account: point to the file from step 1 (no values).
+- Composition name: <AppName>Demo; output file: out/<app-name>-demo-v1.mp4.
+- Add to 01: "Read the app's front-end source in ../ to understand the pages before
+  planning scenes." (use the real relative path you found).
+Don't edit the original prompts.
+
+## 4. Write ./video/VIDEO-SETUP.md
+A personal guide with exact PowerShell commands (full paths, no placeholders):
+1. How to start this app for recording (every dependency and command in order, and the
+   "listening on" URL to wait for).
+2. How to open the agent in ./video — Claude Code: `claude`, then /plugin → Playwright
+   (publisher Microsoft, Project scope); Codex: `codex` with the Playwright MCP server.
+3. How to audition voices with the kit's scripts/audition-voices.ps1 -ProjectPath "<full
+   path to ./video>" (find the kit path, or ask me).
+4. The order to run prompts/filled/01 … 07 and what to check after each.
+5. How to preview (npx remotion studio) and render.
+6. Known notes: npm audit `ws` warnings are safe (don't use --force); open a new terminal
+   if ffmpeg isn't found; test accounts only.
+
+## 5. Report back
+Short summary: the brand values you chose and where they came from, the flows you picked,
+anything you couldn't find, and the first command I should run next.
+Ask before doing anything outside ./video.
+````
+
+**You get:**
+
+- `video/brand.md` — filled with your app's real name, colors, fonts and logo.
+- `video/prompts/filled/01–07` — ready to paste in order (originals stay as templates).
+- `video/VIDEO-SETUP.md` — your step-by-step guide for this app.
+
+Then open your agent in `./video` and paste `prompts/filled/01-storyboard.md`.
 
 ---
 
