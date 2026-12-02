@@ -170,6 +170,8 @@ For each of ./video/prompts/01-storyboard.md … 07-render.md, create a filled c
 - Audience: <describe who uses this app>.       ← adjust, or let the agent infer it
 - Flows: the real flows from step 1, in a sensible order, using real page names.
 - Test account: point to the file from step 1 (no values).
+- Keep 04-capture's private-browser rules (fresh Playwright context, no profile, no saved
+  storageState) exactly as written.
 - Composition name: <AppName>Demo; output file: out/<app-name>-demo-v1.mp4.
 - Add to 01: "Read the app's front-end source in ../ to understand the pages before
   planning scenes." (use the real relative path you found).
@@ -252,6 +254,10 @@ Check each item and mark it ✅ pass, ⚠️ warning, or ❌ fail, with the evid
 17. ./video/prompts/01–07 exist. If ./video/prompts/filled/ exists, check no [brackets]
     remain in the filled prompts.
 18. ./video/VIDEO-SETUP.md exists (optional — ⚠️ if missing, suggest Prompt D).
+18b. Private browser: ./video/prompts/04-capture.md (and the filled copy, if any) tells
+    Playwright to use a fresh browser.newContext() with no storageState, no user profile and
+    no launchPersistentContext. ❌ if it records in a persistent/real browser profile.
+    ⚠️ if any storageState/auth JSON file is saved inside ./video.
 
 ## App and git
 19. This app's .gitignore ignores video/ (and `git status` shows nothing from video/).
@@ -288,6 +294,10 @@ then run Prompt E again until it says **READY**.
 | Make videos (prompts 01–07) | ✅ | approve each step |
 
 ## Safety notes
+
+- Screen recording always uses a **private browser window** (a fresh Playwright context
+  with no cookies, logins, history or extensions), so nothing from your own browser shows
+  up in the video and the session is discarded afterwards.
 
 - Keep your agent's **permission prompts on** and read every command before approving.
 - The prompts tell the agent never to install skills globally, never to use real

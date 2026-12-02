@@ -227,7 +227,8 @@ If Codex doesn't pick up a skill automatically, name it in the prompt:
 | `ffmpeg` not found right after installing | Close and reopen the terminal (and restart Claude Code / Codex). |
 | `edge-tts` command not found | Fine — the skills use `python -m edge_tts`. |
 | Skill says `python3` but Windows only has `python` | Tell the agent: *"use `python` instead of `python3`"*. |
-| Playwright can't log in | Give it a **test account** from your app's seed/example config. Never your real account. |
+| Playwright can't log in | Give it a **test account** from your app's seed/example config. Never your real account. Recording uses a private window with no saved logins, so it must log in each run. |
+| Recording shows my bookmarks / extensions / real account | It used a real browser profile. Tell the agent: *"record with a fresh Playwright browser.newContext(), no profile, no storageState"* (prompt 04 already says this). |
 
 ---
 

@@ -159,6 +159,8 @@ Expect about 1–2 hours per video the first few times.
 
 - Keep `app-videos/` free of personal files, `.env` files and API keys.
 - Use **test accounts only** when Playwright browses your app.
+- Screen recording runs in a **private browser window** (fresh Playwright context: no
+  cookies, saved logins, history or extensions; discarded afterwards).
 - Keep Claude Code permission prompts **on** — read what each step will do before approving.
 - Review every community skill's `SKILL.md` before installing it.
 

@@ -175,7 +175,7 @@ replacing the `[brackets]`. **Approve one step at a time** and read the output b
 | 1 | `01-storyboard.md` | Scenes and timing make sense; total length is right |
 | 2 | `02-script.md` | Read it out loud — natural? correct product terms? |
 | 3 | `03-voiceover.md` | Listen to every clip in `public/audio/` |
-| 4 | `04-capture.md` | Screens in `public/screens/` show the right state, no personal data |
+| 4 | `04-capture.md` | Screens in `public/screens/` show the right state, no personal data. Recorded in a **private browser window** (fresh Playwright context) — no bookmarks, extensions or saved logins visible |
 | 5 | `05-build.md` | Composition registered in `src/Root.tsx` |
 | 6 | `06-preview.md` | Scrub through Studio at `http://localhost:3000` — fix sync, typos, zooms |
 | 7 | `07-render.md` | `out/*.mp4` plays; audio in sync |
