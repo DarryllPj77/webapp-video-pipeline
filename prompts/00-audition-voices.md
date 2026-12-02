@@ -1,14 +1,9 @@
-# 00 — Audition voices (once)
-
-> Alternative to `scripts/audition-voices.ps1`.
+# 00 — Audition voices
 
 ```
-Make 10-second samples of this line with 5 Edge TTS voices:
-en-US-GuyNeural, en-US-JennyNeural, en-US-AriaNeural, en-GB-SoniaNeural, fil-PH-AngeloNeural.
-
-Line: "[Welcome to Your App. In the next minute, I'll show you how to get started.]"
-
-Save them to audition/ as <voice>.mp3. Use the edge-tts CLI.
+Make 10s edge-tts samples of "[Welcome to Your App. Let me show you how to get started.]"
+with en-US-GuyNeural, en-US-JennyNeural, en-US-AriaNeural, en-GB-SoniaNeural, fil-PH-AngeloNeural.
+Save to audition/<voice>.mp3. No summary.
 ```
 
-Then update the **Voice** section of `brand.md` with your pick and rate.
+Then set `voice` and `rate` in `brand.md`.
