@@ -28,7 +28,8 @@ webapp-video-pipeline/
 ├── docs/
 │   ├── PLAN.md            ← the full 4-phase plan
 │   ├── GUIDE.md           ← detailed how-to, troubleshooting, tips
-│   └── USE-WITH-YOUR-APP.md ← set up inside an existing app; run manually with Claude Code or Codex
+│   ├── USE-WITH-YOUR-APP.md ← set up inside an existing app; run manually with Claude Code or Codex
+│   └── AGENT-SETUP-PROMPT.md ← copy-paste prompts so Claude Code / Codex sets it up for you
 ├── prompts/               ← copy-paste prompts for each step in Claude Code
 ├── templates/
 │   └── brand.md           ← brand + voice settings template
@@ -37,6 +38,20 @@ webapp-video-pipeline/
     ├── audition-voices.ps1← makes Edge TTS voice samples
     └── post-process.ps1   ← FFmpeg helpers (compress, 9:16, thumbnail)
 ```
+
+---
+
+## Let your AI agent do it (Claude Code or Codex)
+
+Open your agent **inside your existing app's folder** and paste the prompt from
+**[docs/AGENT-SETUP-PROMPT.md](docs/AGENT-SETUP-PROMPT.md)**. The agent will:
+
+1. clone this kit,
+2. read your app (how to start it, URL, pages, test accounts),
+3. set up `video\` inside your app (asking before every install),
+4. verify everything, and
+5. write **`video\VIDEO-SETUP.md`** — a manual guide made for *your* project, with real
+   commands and the 7 video prompts already filled in.
 
 ---
 

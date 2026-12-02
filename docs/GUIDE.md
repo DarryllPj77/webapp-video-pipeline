@@ -4,6 +4,7 @@ A step-by-step walkthrough of using this pipeline, from a blank machine to a fin
 
 > **Setting it up inside an app you already have, or using Codex instead of Claude Code?**
 > See **[USE-WITH-YOUR-APP.md](USE-WITH-YOUR-APP.md)**.
+> Want your agent to do the setup for you? See **[AGENT-SETUP-PROMPT.md](AGENT-SETUP-PROMPT.md)**.
 
 ---
 

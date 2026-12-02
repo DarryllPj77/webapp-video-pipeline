@@ -3,6 +3,9 @@
 How to set the pipeline up **inside an app you already have** and run every step
 **manually** in your own terminal, with **Claude Code** or **Codex**.
 
+> Prefer to let your agent do the setup and write a guide for your project?
+> Use **[AGENT-SETUP-PROMPT.md](AGENT-SETUP-PROMPT.md)**.
+
 Works for any app that opens in a browser: React, Next.js, Vue, ASP.NET / Blazor,
 Django, Laravel… The examples use an ASP.NET app called `AlgoSharp` at
 `http://localhost:5295`. Replace the paths and URL with your own.
