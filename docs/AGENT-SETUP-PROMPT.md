@@ -15,6 +15,7 @@ Copy-paste prompts for **Claude Code** or **Codex** that:
 3. Paste **Prompt A** below. Approve each step it asks about.
 4. For more apps later, paste **Prompt B** (the kit is already cloned).
 5. After setup, paste **Prompt D** to fill in `brand.md` and all 7 prompts for your app.
+6. Paste **Prompt E** any time to verify everything is ready (READY / NOT READY checklist).
 
 > The agent will stop and hand you a few interactive installer steps (arrow-key pickers).
 > That's expected — those installers don't work well when an agent drives them.
@@ -200,6 +201,74 @@ Ask before doing anything outside ./video.
 - `video/VIDEO-SETUP.md` — your step-by-step guide for this app.
 
 Then open your agent in `./video` and paste `prompts/filled/01-storyboard.md`.
+
+---
+
+## Prompt E — verify my setup is done
+
+Use this any time — right after setup, after Prompt D, or before making a video — to
+get a clear **READY / NOT READY** checklist. It only checks; it changes nothing.
+Open your agent **in your app's folder** and paste it.
+
+````text
+Verify that the webapp-video-pipeline setup in ./video is complete and ready for making
+a video. ONLY check and report — don't install, fix, delete or change any files. Use
+read-only commands. Never print secret values.
+
+Check each item and mark it ✅ pass, ⚠️ warning, or ❌ fail, with the evidence
+(command output or file path) and, for anything not ✅, the exact fix command:
+
+## Tools (on PATH in a fresh shell)
+1. node (18+), npm, npx — show versions.
+2. python, and `python -m edge_tts --version` works.
+3. ffmpeg and ffprobe — show versions. If missing but installed, say "open a new terminal".
+4. Playwright Chromium is downloaded (%LOCALAPPDATA%\ms-playwright\chromium-*).
+
+## Video project (./video)
+5. package.json exists and node_modules is installed (`npm ls --depth=0` has no missing deps).
+6. `npx tsc --noEmit` passes in ./video.
+7. `npx remotion versions` shows matching Remotion versions.
+8. `npm audit`: if the only findings are the `ws` issue through @remotion/* packages,
+   mark ⚠️ "known, safe for local use — don't run --force". Anything else: list it.
+9. Folders exist: public/audio, public/screens, public/brand, audition, out, prompts.
+
+## Skills (project-only)
+10. ./video/.claude/skills (Claude Code) and/or ./video/.agents/skills (Codex) contain
+    video-storyboarding, tts-script-writer, iopho-voiceover-tts, each with a SKILL.md
+    that has name + description frontmatter.
+11. None of these skills are installed globally (%USERPROFILE%\.claude\skills). If they
+    are, mark ⚠️ and say where.
+12. Remotion skills are available (Remotion plugin in Claude Code, or Remotion agent skills
+    in .agents/skills for Codex).
+13. Playwright: is the Microsoft Playwright plugin/MCP configured for this agent? If you
+    can't tell, tell me to check with /plugin (Claude Code) or the MCP settings (Codex).
+
+## Brand and prompts
+14. ./video/brand.md has no template placeholders left ([Your App], [One line],
+    example.com, default sample colors #4F46E5/#06B6D4 unless intentional).
+15. Logo file referenced in brand.md exists in ./video/public/brand/ (or brand.md says
+    text-only).
+16. Voice + rate are set in brand.md. Note whether audition samples exist in ./video/audition.
+17. ./video/prompts/01–07 exist. If ./video/prompts/filled/ exists, check no [brackets]
+    remain in the filled prompts.
+18. ./video/VIDEO-SETUP.md exists (optional — ⚠️ if missing, suggest Prompt D).
+
+## App and git
+19. This app's .gitignore ignores video/ (and `git status` shows nothing from video/).
+20. Work out how to start the app and its local URL. If it's already running, check the
+    URL responds (e.g. Invoke-WebRequest -UseBasicParsing, status code only). If it's not
+    running, mark ⚠️ and give the start command — don't start it yourself.
+21. A test-account source exists (seed/fixture/example config) — file name only.
+
+## Report
+- A table: # | check | status | evidence | fix.
+- Then a verdict: **READY** (no ❌), **READY WITH WARNINGS** (only ⚠️), or **NOT READY**
+  (any ❌), and the single next command I should run.
+Ask me before running anything that isn't read-only.
+````
+
+**You get** a checklist table plus a verdict. Fix any ❌ with the commands it gives,
+then run Prompt E again until it says **READY**.
 
 ---
 
