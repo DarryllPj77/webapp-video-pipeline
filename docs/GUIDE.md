@@ -2,6 +2,9 @@
 
 A step-by-step walkthrough of using this pipeline, from a blank machine to a finished MP4.
 
+> **Setting it up inside an app you already have, or using Codex instead of Claude Code?**
+> See **[USE-WITH-YOUR-APP.md](USE-WITH-YOUR-APP.md)**.
+
 ---
 
 ## 0. Before you start
@@ -191,6 +194,8 @@ For a *proper* 9:16 version (re-laid-out, not cropped), ask for it in prompt 07 
 
 | Problem | Fix |
 |---|---|
+| Typing doesn't reach an installer picker | Run setup in your own PowerShell window, click inside it first; or Esc / Ctrl+C and rerun setup |
+| `npm install` fails with `ENOENT` / "corrupted" | `npm cache verify`, then rerun setup |
 | `edge-tts` not found | `python -m pip install edge-tts`, then reopen terminal. Or run `python -m edge_tts ...` |
 | `ffmpeg` not found | `winget install Gyan.FFmpeg`, reopen terminal |
 | Script blocked: "running scripts is disabled" | Use `powershell -ExecutionPolicy Bypass -File ...` |

@@ -27,7 +27,8 @@ webapp-video-pipeline/
 ├── README.md              ← you are here (quick start)
 ├── docs/
 │   ├── PLAN.md            ← the full 4-phase plan
-│   └── GUIDE.md           ← detailed how-to, troubleshooting, tips
+│   ├── GUIDE.md           ← detailed how-to, troubleshooting, tips
+│   └── USE-WITH-YOUR-APP.md ← set up inside an existing app; run manually with Claude Code or Codex
 ├── prompts/               ← copy-paste prompts for each step in Claude Code
 ├── templates/
 │   └── brand.md           ← brand + voice settings template
@@ -36,6 +37,33 @@ webapp-video-pipeline/
     ├── audition-voices.ps1← makes Edge TTS voice samples
     └── post-process.ps1   ← FFmpeg helpers (compress, 9:16, thumbnail)
 ```
+
+---
+
+## Already have an app? (recommended)
+
+Put the video project in a `video\` folder inside your app and run everything from
+your own terminal:
+
+```powershell
+# 1. keep it out of your app's git
+cd "E:\Path\To\MyApp"
+Add-Content .gitignore "`n# Demo video project`nvideo/"
+
+# 2. set up the video project (answer the prompts)
+powershell -ExecutionPolicy Bypass -File "C:\Path\To\webapp-video-pipeline\scripts\setup.ps1" -ProjectPath "E:\Path\To\MyApp\video"
+
+# 3. terminal 1: run your app as usual (npm run dev, dotnet run, ...)
+# 4. terminal 2: open your agent in the video folder
+cd "E:\Path\To\MyApp\video"
+claude        # Claude Code
+# codex       # or Codex (see the Codex section of the guide first)
+```
+
+Then paste `video\prompts\01` → `07` one at a time.
+
+👉 Full manual walkthrough, setup answers, and **Claude Code vs Codex** details:
+**[docs/USE-WITH-YOUR-APP.md](docs/USE-WITH-YOUR-APP.md)**
 
 ---
 
